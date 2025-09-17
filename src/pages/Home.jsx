@@ -18,6 +18,7 @@ export default function Home() {
         `https://geocoding-api.open-meteo.com/v1/search?name=${city}`
       );
       const geoData = await geoRes.json();
+      console.log("GeoData :", geoData);
 
       if (!geoData.results || geoData.results.length === 0) {
         setError("❌ City not found");
@@ -49,7 +50,7 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-white/20 backdrop-blur-lg rounded-3xl p-6 shadow-2xl w-full max-w-md">
+    <div className="bg-blue-300 rounded-3xl p-6 shadow-2xl w-full max-w-md">
       <h1 className="text-3xl font-extrabold text-white mb-6 text-center drop-shadow">
         Weather Now
       </h1>
@@ -64,7 +65,7 @@ export default function Home() {
         />
         <button
           onClick={fetchWeather}
-          className="bg-transparent text-white px-5 py-3 rounded-2xl font-semibold shadow-lg border border-white/30"
+          className="bg-transparent text-white px-5 py-3 rounded-2xl font-semibold shadow-lg border border-white/30 cursor-pointer"
         >
           Search
         </button>
